@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đọc truyện | Tàng Kinh Các - Thái Cực Tông</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #131313;
+      color: #e5e2e1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background .25s ease, color .25s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 0 2.5rem;
+      height: 80px;
+      border-bottom: 1px solid rgba(68, 71, 74, 0.4);
+      background: rgba(14, 14, 14, 0.85);
+      backdrop-filter: blur(16px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: #353534;
+      border: 1px solid rgba(68, 71, 74, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif', serif;
+      font-size: 20px;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-family: 'Noto Serif', serif;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .brand-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: #c4c7c9;
+      text-transform: uppercase;
+    }
+    header a.back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #c4c7c9;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #201f1f;
+      border: 1px solid rgba(68, 71, 74, 0.5);
+      transition: all .2s;
+    }
+    header a.back-link:hover {
+      color: #ffffff;
+      border-color: #ffffff;
+      background: #2a2a2a;
+    }
+    .page {
+      max-width: 1200px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+    .book-info, .chapter-panel, .reader-panel, .source-note {
+      border: 1px solid rgba(68, 71, 74, 0.4);
+      border-radius: 12px;
+      background: #1c1b1b;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+    .book-info {
+      padding: 24px;
+      margin-bottom: 20px;
+      background: #201f1f;
+      border-left: 4px solid #ffffff;
+    }
+    .book-info h1 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-family: 'Noto Serif', serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .muted {
+      color: #c4c7c9;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .reader-box {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .chapter-panel {
+      padding: 18px;
+      background: #201f1f;
+    }
+    .chapter-panel h2 {
+      margin: 0 0 14px;
+      font-family: 'Noto Serif', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    select, button {
+      border: 1px solid rgba(68, 71, 74, 0.6);
+      border-radius: 8px;
+      background: #2a2a2a;
+      color: #e5e2e1;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all .2s;
+    }
+    select {
+      width: 100%;
+      margin-bottom: 12px;
+      outline: none;
+      cursor: pointer;
+    }
+    select:focus {
+      border-color: #ffffff;
+    }
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #353534;
+      border-color: #c3c7cb;
+      color: #ffffff;
+    }
+    button:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+      border-color: rgba(68, 71, 74, 0.3);
+    }
+    .reader-panel {
+      min-height: 580px;
+      overflow: hidden;
+      background: #1c1b1b;
+    }
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(68, 71, 74, 0.3);
+      background: #201f1f;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chapter-heading {
+      margin: 0;
+      color: #ffffff;
+      font-family: 'Noto Serif', serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    #status {
+      padding: 14px 24px;
+      color: #7bd0ff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      border-bottom: 1px dashed rgba(68, 71, 74, 0.3);
+    }
+    #reader-content {
+      padding: 32px clamp(20px, 6vw, 64px) 60px;
+      font-family: 'Noto Serif', serif;
+      font-size: 22px;
+      line-height: 2.1;
+      overflow-wrap: anywhere;
+      color: #e5e2e1;
+    }
+    #reader-content p {
+      margin: 0 0 20px;
+      text-indent: 1.5em;
+    }
+    #reader-content h2, #reader-content h3 {
+      color: #ffffff;
+      line-height: 1.5;
+      font-weight: 600;
+      margin-top: 28px;
+    }
+    #reader-content a {
+      color: #7bd0ff;
+      text-decoration: underline;
+    }
+    #reader-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .reader-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      border-top: 1px solid rgba(68, 71, 74, 0.3);
+      background: #201f1f;
+    }
+    .reader-bottom button {
+      min-width: 130px;
+      padding: 10px 18px;
+    }
+    .source-note {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-left: 4px solid #b9c8de;
+      color: #c4c7c9;
+      font-size: 13px;
+      line-height: 1.7;
+      background: #1c1b1b;
+    }
+    .source-note a {
+      color: #7bd0ff;
+      text-decoration: underline;
+    }
+
+    /* Light Theme Toggle */
+    body.light {
+      background: #f4efe6;
+      color: #2c3134;
+    }
+    body.light header {
+      background: rgba(255, 250, 240, 0.9);
+      border-color: #d1c7b7;
+    }
+    body.light .brand-logo {
+      background: #e8dec8;
+      border-color: #bdae93;
+      color: #1a1a1a;
+    }
+    body.light .brand-title {
+      color: #171c1f;
+    }
+    body.light .brand-subtitle {
+      color: #606568;
+    }
+    body.light header a.back-link {
+      background: #ede3ce;
+      border-color: #c5b497;
+      color: #353534;
+    }
+    body.light header a.back-link:hover {
+      background: #e0d1b3;
+      color: #000;
+    }
+    body.light .book-info, body.light .chapter-panel, body.light .reader-panel, body.light .source-note {
+      background: #fffdf9;
+      border-color: #d6cab3;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+    body.light .book-info {
+      border-left-color: #171c1f;
+    }
+    body.light .book-info h1, body.light .chapter-panel h2, body.light .chapter-heading, body.light #reader-content h2, body.light #reader-content h3 {
+      color: #171c1f;
+    }
+    body.light .muted, body.light .source-note {
+      color: #55524e;
+    }
+    body.light select, body.light button {
+      background: #eee5d3;
+      color: #2c3134;
+      border-color: #c2b193;
+    }
+    body.light select:focus, body.light button:hover {
+      background: #e4d7bf;
+      border-color: #171c1f;
+      color: #000;
+    }
+    body.light .reader-toolbar, body.light .reader-bottom {
+      background: #faf4e8;
+      border-color: #d6cab3;
+    }
+    body.light #status {
+      color: #006c93;
+    }
+    body.light #reader-content {
+      color: #2c3134;
+    }
+    body.light #reader-content a, body.light .source-note a {
+      color: #006c93;
+    }
+
+    @media (max-width: 820px) {
+      header {
+        padding: 0 1rem;
+        height: auto;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+      .reader-box {
+        grid-template-columns: 1fr;
+      }
+      .reader-panel {
+        min-height: 400px;
+      }
+      .reader-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      #reader-content {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="tangkih2.html" class="brand-wrap">
+      <div class="brand-logo">☯</div>
+      <div class="brand-text">
+        <span class="brand-title">Tàng Kinh Các</span>
+        <span class="brand-subtitle">Thái Cực Tông · Cổ Thư Pháp Điển</span>
+      </div>
+    </a>
+    <a href="tangkih2.html" class="back-link">
+      <span>←</span> Quay lại trang tìm truyện
+    </a>
+  </header>
+
+  <main class="page">
+    <section class="book-info">
+      <h1 id="book-title">Đang tải truyện...</h1>
+      <div class="muted" id="book-original"></div>
+      <div class="muted" id="book-author"></div>
+      <div class="muted" id="book-description">Nội dung được lấy trực tiếp từ Wikisource. Bản hiện tại là tiếng Trung.</div>
+    </section>
+
+    <section class="reader-box">
+      <aside class="chapter-panel">
+        <h2>
+          <span>📜</span> Danh sách chương
+        </h2>
+        <select id="chapter-select" aria-label="Chọn chương" disabled>
+          <option>Đang tải danh sách chương...</option>
+        </select>
+        <div class="muted" id="chapter-count">Đang kết nối Wikisource...</div>
+      </aside>
+
+      <section class="reader-panel">
+        <div class="reader-toolbar">
+          <h2 class="chapter-heading" id="chapter-heading">Đang chuẩn bị...</h2>
+          <div class="toolbar-group">
+            <button id="smaller-text" type="button" title="Giảm cỡ chữ">A−</button>
+            <button id="larger-text" type="button" title="Tăng cỡ chữ">A+</button>
+            <button id="theme-button" type="button">Đổi nền</button>
+          </div>
+        </div>
+        <div id="status" role="status">Đang tải danh sách chương từ Wikisource...</div>
+        <article id="reader-content"></article>
+        <div class="reader-bottom">
+          <button id="previous-button" type="button" disabled>← Chương trước</button>
+          <button id="next-button" type="button" disabled>Chương sau →</button>
+        </div>
+      </section>
+    </section>
+
+    <div class="source-note">
+      Nguồn văn bản: <a id="source-link" href="https://zh.wikisource.org/" target="_blank" rel="noopener">Wikisource</a>.
+      Nội dung được tải trực tiếp từ trang nguồn. Hãy giữ liên kết nguồn và kiểm tra điều khoản giấy phép của từng tác phẩm trước khi công khai lại nội dung.
+    </div>
+  </main>
+
+  <script>
+    const WIKI_API = "https://zh.wikisource.org/w/api.php";
+    const WIKI_ORIGIN = "https://zh.wikisource.org";
+
+    // Mỗi truyện có trang mục lục và cách đặt tên chương riêng.
+    const BOOKS = {
+      fengshen: {
+        title: "Phong Thần Diễn Nghĩa",
+        originalTitle: "封神演義",
+        author: "Trần Trọng Lâm (陳仲琳)",
+        indexPage: "封神演義",
+        chapterPattern: /^封神演義\/卷(\d{3})$/,
+        storageKey: "fengshen-last-chapter"
+      },
+      xiyouji: {
+        title: "Tây Du Ký",
+        originalTitle: "西遊記",
+        author: "Ngô Thừa Ân (吳承恩)",
+        indexPage: "西遊記",
+        chapterPattern: /^西遊記\/第(\d{3})回$/,
+        storageKey: "xiyouji-last-chapter"
+      },
+      sanguo: {
+        title: "Tam Quốc Diễn Nghĩa",
+        originalTitle: "三國演義",
+        author: "La Quán Trung (羅貫中)",
+        indexPage: "三國演義",
+        chapterPattern: /^三國演義\/第(\d{3})回$/,
+        storageKey: "sanguo-last-chapter"
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookId = urlParams.get("book") || "fengshen";
+    const book = BOOKS[bookId] || BOOKS.fengshen;
+
+    document.querySelector("#book-title").textContent = book.title;
+    document.querySelector("#book-original").textContent = book.originalTitle;
+    document.querySelector("#book-author").textContent = "Tác giả: " + book.author;
+    document.title = book.title + " | Tàng Kinh Các - Thái Cực Tông";
+
+    const chapterSelect = document.querySelector("#chapter-select");
+    const chapterHeading = document.querySelector("#chapter-heading");
+    const chapterCount = document.querySelector("#chapter-count");
+    const statusBox = document.querySelector("#status");
+    const readerContent = document.querySelector("#reader-content");
+    const previousButton = document.querySelector("#previous-button");
+    const nextButton = document.querySelector("#next-button");
+    const sourceLink = document.querySelector("#source-link");
+
+    sourceLink.href = WIKI_ORIGIN + "/wiki/" + encodeURIComponent(book.indexPage);
+    sourceLink.textContent = "Wikisource – " + book.originalTitle;
+
+    let chapters = [];
+    let currentIndex = 0;
+    let fontSize = 22;
+
+    async function callWikisource(params) {
+      const url = new URL(WIKI_API);
+      url.search = new URLSearchParams({
+        action: "parse",
+        format: "json",
+        origin: "*",
+        ...params
+      }).toString();
+
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (!response.ok || data.error) {
+        throw new Error(data.error?.info || "Wikisource không trả được dữ liệu.");
+      }
+
+      return data;
+    }
+
+    function getWikiTitleFromLink(link) {
+      try {
+        const url = new URL(link.getAttribute("href"), WIKI_ORIGIN);
+        if (!url.pathname.startsWith("/wiki/")) return "";
+        return decodeURIComponent(url.pathname.slice(6)).replace(/_/g, " ");
+      } catch (error) {
+        return "";
+      }
+    }
+
+    async function loadChapterList() {
+      statusBox.textContent = "Đang lấy mục lục truyện từ Wikisource...";
+
+      const data = await callWikisource({
+        page: book.indexPage,
+        prop: "text"
+      });
+
+      const html = data.parse?.text?.["*"];
+      if (!html) throw new Error("Không đọc được trang mục lục của truyện.");
+
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const found = new Map();
+
+      doc.querySelectorAll("a[href]").forEach(function (link) {
+        const pageTitle = getWikiTitleFromLink(link);
+        const match = pageTitle.match(book.chapterPattern);
+        if (!match) return;
+
+        const number = Number(match[1]);
+        if (!found.has(pageTitle)) {
+          found.set(pageTitle, {
+            pageTitle: pageTitle,
+            number: number,
+            label: link.textContent.trim() || ("Chương " + number)
+          });
+        }
+      });
+
+      chapters = Array.from(found.values()).sort(function (a, b) {
+        return a.number - b.number;
+      });
+
+      if (chapters.length === 0) {
+        throw new Error("Không tìm thấy danh sách chương cho truyện này.");
+      }
+
+      chapterSelect.innerHTML = "";
+      chapters.forEach(function (chapter, index) {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = chapter.label;
+        chapterSelect.appendChild(option);
+      });
+
+      chapterSelect.disabled = false;
+      chapterCount.textContent = "Tìm thấy " + chapters.length + " chương.";
+
+      const chapterFromUrl = Number(urlParams.get("chapter"));
+      const savedChapter = Number(localStorage.getItem(book.storageKey));
+
+      if (chapterFromUrl > 0 && chapterFromUrl <= chapters.length) {
+        currentIndex = chapterFromUrl - 1;
+      } else if (savedChapter > 0 && savedChapter <= chapters.length) {
+        currentIndex = savedChapter - 1;
+      } else {
+        currentIndex = 0;
+      }
+
+      await loadChapter(currentIndex);
+    }
+
+    function cleanWikiHtml(html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const article = doc.querySelector(".mw-parser-output") || doc.body;
+      const cleanArticle = article.cloneNode(true);
+
+      cleanArticle.querySelectorAll(
+        "script, style, iframe, form, input, button, object, embed, .mw-editsection, .noprint, .metadata, .navbox, .catlinks, .mw-references-wrap, .references, .reference, .printfooter, .toc"
+      ).forEach(function (element) {
+        element.remove();
+      });
+
+      cleanArticle.querySelectorAll("table").forEach(function (table) {
+        const text = table.textContent || "";
+        if ((text.includes("作者") && text.includes(book.originalTitle)) ||
+            (text.includes("上一回") && text.includes("下一回")) ||
+            (text.length < 180 && (text.includes("目录") || text.includes("目錄")))) {
+          table.remove();
+        }
+      });
+
+      cleanArticle.querySelectorAll("*").forEach(function (element) {
+        Array.from(element.attributes).forEach(function (attribute) {
+          const name = attribute.name.toLowerCase();
+          if (name.startsWith("on")) element.removeAttribute(attribute.name);
+          if ((name === "href" || name === "src") && attribute.value.trim().toLowerCase().startsWith("javascript:")) {
+            element.removeAttribute(attribute.name);
+          }
+        });
+
+        element.removeAttribute("style");
+        element.removeAttribute("class");
+        element.removeAttribute("id");
+
+        if (element.tagName === "A") {
+          element.setAttribute("target", "_blank");
+          element.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+
+      return cleanArticle;
+    }
+
+    async function loadChapter(index) {
+      if (index < 0 || index >= chapters.length) return;
+
+      currentIndex = index;
+      const chapter = chapters[index];
+
+      chapterSelect.value = String(index);
+      chapterHeading.textContent = chapter.label;
+      statusBox.textContent = "Đang tải nội dung chương...";
+      readerContent.innerHTML = "";
+      previousButton.disabled = index === 0;
+      nextButton.disabled = index === chapters.length - 1;
+
+      const sourceUrl = WIKI_ORIGIN + "/wiki/" + encodeURI(chapter.pageTitle.replace(/ /g, "_"));
+      sourceLink.href = sourceUrl;
+
+      try {
+        const data = await callWikisource({
+          page: chapter.pageTitle,
+          prop: "text"
+        });
+
+        const html = data.parse?.text?.["*"];
+        if (!html) throw new Error("Chương này chưa có nội dung hiển thị.");
+
+        readerContent.appendChild(cleanWikiHtml(html));
+        statusBox.textContent = "Đã tải xong chương từ Wikisource.";
+
+        localStorage.setItem(book.storageKey, String(index + 1));
+        const newUrl = new URL(window.location.href);
+        newUrl.searchParams.set("book", bookId);
+        newUrl.searchParams.set("chapter", String(index + 1));
+        history.replaceState(null, "", newUrl);
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (error) {
+        statusBox.textContent = "Lỗi tải chương: " + error.message;
+      }
+    }
+
+    chapterSelect.addEventListener("change", function () {
+      loadChapter(Number(chapterSelect.value));
+    });
+    previousButton.addEventListener("click", function () {
+      loadChapter(currentIndex - 1);
+    });
+    nextButton.addEventListener("click", function () {
+      loadChapter(currentIndex + 1);
+    });
+    document.querySelector("#smaller-text").addEventListener("click", function () {
+      fontSize = Math.max(16, fontSize - 2);
+      readerContent.style.fontSize = fontSize + "px";
+    });
+    document.querySelector("#larger-text").addEventListener("click", function () {
+      fontSize = Math.min(34, fontSize + 2);
+      readerContent.style.fontSize = fontSize + "px";
+    });
+    document.querySelector("#theme-button").addEventListener("click", function () {
+      document.body.classList.toggle("light");
+    });
+
+    loadChapterList().catch(function (error) {
+      statusBox.textContent = "Không tải được dữ liệu: " + error.message;
+      chapterCount.textContent = "Chưa kết nối được Wikisource.";
+    });
+  </script>
+</body>
+</html>

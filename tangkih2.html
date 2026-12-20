@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <title>Tàng Kinh Các Bí Điển - Thái Cực Tông</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#131313",
+            "inverse-on-surface": "#313030",
+            "outline": "#8e9194",
+            "primary-fixed-dim": "#c3c7cb",
+            "inverse-surface": "#e5e2e1",
+            "surface-dim": "#131313",
+            "error-container": "#93000a",
+            "surface-tint": "#c3c7cb",
+            "on-primary-fixed-variant": "#43474b",
+            "primary-container": "#dfe3e7",
+            "primary": "#ffffff",
+            "surface-container-high": "#2a2a2a",
+            "secondary-fixed-dim": "#b9c8de",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#353534",
+            "surface-container": "#201f1f",
+            "surface-container-lowest": "#0e0e0e",
+            "secondary-container": "#39485a",
+            "on-error": "#690005",
+            "tertiary": "#ffffff",
+            "on-tertiary-container": "#006c93",
+            "on-surface": "#e5e2e1",
+            "outline-variant": "#44474a",
+            "on-tertiary": "#00354a",
+            "secondary-fixed": "#d4e4fa",
+            "surface-container-low": "#1c1b1b",
+            "on-background": "#e5e2e1",
+            "on-secondary": "#233143",
+            "on-primary-container": "#606568",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed-variant": "#004c69",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "inverse-primary": "#5a5f62",
+            "surface-container-highest": "#353534",
+            "secondary": "#b9c8de",
+            "on-primary-fixed": "#171c1f",
+            "on-tertiary-fixed": "#001e2c",
+            "tertiary-container": "#c4e7ff",
+            "on-secondary-fixed-variant": "#39485a",
+            "on-secondary-fixed": "#0d1c2d",
+            "tertiary-fixed": "#c4e7ff",
+            "on-secondary-container": "#a7b6cc",
+            "on-surface-variant": "#c4c7c9",
+            "surface-bright": "#3a3939",
+            "background": "#131313",
+            "on-primary": "#2c3134",
+            "primary-fixed": "#dfe3e7"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "margin-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "2.5rem",
+            "gutter-mobile": "0.75rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Noto Serif", "serif"],
+            "label-sm": ["JetBrains Mono", "monospace"],
+            "display-lg-mobile": ["Noto Serif", "serif"],
+            "headline-md": ["Noto Serif", "serif"],
+            "headline-lg": ["Noto Serif", "serif"],
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "display-lg": ["Noto Serif", "serif"],
+            "title-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "title-md": ["Plus Jakarta Sans", "sans-serif"],
+            "label-md": ["JetBrains Mono", "monospace"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "500" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "500" }],
+            "display-lg-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+            "display-lg": ["56px", { lineHeight: "68px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "title-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-surface-container-highest selection:text-primary min-h-screen flex flex-col">
+  <!-- TOP HEADER ĐỒNG BỘ HUYỄN ẢNH CÁC & SƠN MÔN -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/85 backdrop-blur-xl border-b border-white/5 shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
+    <div class="h-20 w-full px-margin flex items-center justify-between">
+      <div class="flex items-center gap-space-md cursor-pointer group" onclick="window.location.href='index.html'">
+        <span class="text-[28px] leading-none select-none text-primary group-hover:scale-110 transition-transform duration-300">☯</span>
+        <div class="flex flex-col">
+          <span class="font-headline-md text-headline-md tracking-wider text-primary select-none font-semibold">THÁI CỰC TÔNG</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Vô Vi Đạo Khí · Vạn Pháp Quy Nhất</span>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-space-lg">
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1"
+          data-path="huyen-anh-cac" href="huyenanh2.html">
+          Huyễn Ảnh Các
+        </a>
+        <a class="font-body-md text-body-md text-primary border-b-2 border-primary font-semibold py-1 flex items-center gap-1.5"
+          data-path="tang-kinh-cac" href="tangkih2.html">
+          <span>Tàng Kinh Các</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary-fixed-dim border border-white/10 font-label-sm uppercase tracking-wider">Đang xem</span>
+        </a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1"
+          data-path="bai-su-dang-nhap" data-auth-link href="auth.html?mode=login">
+          Bái Sư / Đăng Nhập
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden sm:flex flex-col text-right">
+          <span class="font-label-sm text-label-sm uppercase text-secondary">
+            Luyện Khí Viên Mãn
+          </span>
+          <span data-user-name class="font-body-md text-body-md text-on-surface font-semibold">
+            Vô Danh Đạo Hữu
+          </span>
+        </div>
+
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-md">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">
+            person
+          </span>
+        </div>
+
+        <button data-logout class="hidden px-3 py-1.5 rounded-lg bg-surface-container-high text-primary text-xs hover:bg-surface-bright transition-colors">
+          Đăng Xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-surface flex-1">
+    <div class="flex flex-col w-full relative overflow-x-hidden selection:bg-surface-container-highest selection:text-primary">
+      
+      <!-- Living Ambient Gradient Backing (Đồng bộ hiệu ứng Huyễn Ảnh Các) -->
+      <div class="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(123,208,255,0.12),transparent_70%)]"></div>
+      
+      <!-- HERO SECTION: CỬU TRỌNG LINH TÀNG -->
+      <section class="relative w-full overflow-hidden bg-surface-container-lowest -mt-20 pt-32 pb-16">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity scale-105 pointer-events-none"
+          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPLNcBjtnGVIPLFr20R46d6hoaKyYnSbdllHr21kDrEbGed1g0Pc_jt6rR8mugfAXQmOTCuhYh5c3-LUNlt_MrWM5vKdeeygu2JWrlQClQWqMQkP1CMG8nh6p35HSBpp_jrwdnmjqtb91gBcBPIrhucdRGkqjUpkc0tUVamv_G6zXASQItdpKvuNcvbDrmd5r5DUMkQSWfTtvRfi0buASgFBAk64M57K77Hq-vuyH1');">
+        </div>
+        <!-- Deep Fog Vignette Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-surface-container-lowest/90 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-transparent to-surface-container-lowest pointer-events-none"></div>
+
+        <div class="relative z-10 w-full px-margin-mobile md:px-margin max-w-7xl mx-auto flex flex-col items-center text-center">
+          
+          <!-- Order Badge (Pill đồng bộ phong cách Huyễn Ảnh Các) -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-surface-container-high/80 border border-white/10 backdrop-blur-md rounded-full shadow-lg mb-6">
+            <span class="text-tertiary-fixed-dim text-sm leading-none animate-spin" style="animation-duration: 14s;">☯</span>
+            <span class="font-label-sm text-label-sm tracking-[0.2em] text-tertiary-fixed-dim uppercase font-semibold">CỬU TRỌNG LINH TÀNG · THIÊN HẠ ĐỆ NHẤT KHỐ</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim animate-ping"></span>
+          </div>
+
+          <!-- Main Title (Kiểu chữ uy nghiêm, sang trọng) -->
+          <h1 class="font-headline-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight max-w-4xl mb-4 font-bold">
+            TÀNG KINH CÁC BÍ ĐIỂN
+          </h1>
+          
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
+            Tra cứu vạn quyển đạo kinh, tiên hiệp truyền kỳ và thần thông bí kíp từ Thái Cổ Hồng Hoang. Nhất niệm thông thiên, vạn quyển quy tâm.
+          </p>
+
+          <!-- Ancient Search Array (Thanh Tầm Kiếm Bí Thư - Tinh tế, kính mờ sang trọng) -->
+          <form id="novel-search-form"
+            class="w-full max-w-4xl bg-surface-container-high/80 border border-white/10 hover:border-tertiary-fixed-dim/40 transition-colors backdrop-blur-xl p-2 rounded-2xl shadow-2xl flex flex-col sm:flex-row items-center gap-2">
+
+            <div class="flex items-center gap-3 px-4 w-full flex-1 h-14">
+              <span class="material-symbols-outlined text-tertiary-fixed-dim text-[24px]">
+                auto_stories
+              </span>
+              <input id="novel-query" name="q" required autocomplete="off"
+                class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none"
+                placeholder="Nhập tên truyện tiếng Trung hoặc tiếng Anh..." type="search" />
+            </div>
+
+            <select id="novel-source" name="source"
+              class="w-full sm:w-48 h-12 px-3 bg-surface-container text-on-surface rounded-xl border border-white/10 hover:border-tertiary-fixed-dim/40 transition-colors focus:outline-none font-body-md text-sm cursor-pointer">
+              <option value="">Tất cả nguồn</option>
+              <option value="qidian">Qidian (起点)</option>
+              <option value="fanqie">Fanqie (番茄)</option>
+              <option value="jjwxc">JJWXC (晋江)</option>
+              <option value="faloo">Faloo (飞卢)</option>
+              <option value="qimao">Qimao (七猫)</option>
+              <option value="zongheng">Zongheng (纵横)</option>
+              <option value="seventeenk">17K (17K小说)</option>
+              <option value="sfacg">SFACG (SF互动)</option>
+              <option value="ciweimao">Ciweimao (刺猬猫)</option>
+            </select>
+
+            <button type="submit"
+              class="w-full sm:w-auto h-12 px-8 bg-primary hover:bg-inverse-surface text-surface font-title-md text-title-md rounded-xl flex items-center justify-center gap-2 transition-all whitespace-nowrap shadow-lg font-bold group cursor-pointer">
+              <span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">search</span>
+              <span>Tìm truyện</span>
+            </button>
+          </form>
+
+          <div class="flex items-center gap-2 mt-4 text-on-surface-variant font-label-sm text-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+            <span>Tra cứu dữ liệu chính thống từ 9 đại thư viện tiên hiệp trực tuyến qua DaoSearch API.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DANH SÁCH TRUYỆN LẤY TỪ API & KHO SÁCH TRỰC TIẾP -->
+      <section id="novel-catalogue" class="w-full py-12 px-margin-mobile md:px-margin bg-surface">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+
+          <!-- Section Header with Ancient Divider (Đồng bộ Huyễn Ảnh Các) -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-white/5">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2 text-tertiary-fixed-dim font-label-sm text-xs tracking-widest uppercase">
+                <span>☯</span>
+                <span>CỬU ĐẠI TÀNG THƯ NGUỒN · KẾT NỐI VẠN GIỚI</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary-fixed-dim text-headline-lg font-headline-lg">|</span>
+                <h2 class="font-headline-lg text-headline-lg text-primary tracking-wide">
+                  Danh Mục Truyện &amp; Đạo Điển
+                </h2>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-2xl">
+                Dữ liệu được lấy trực tiếp từ DaoSearch. Không tự tạo tên truyện, ảnh bìa, số chương hay điểm đánh giá.
+              </p>
+            </div>
+
+            <a href="https://daosearch.io/developers" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-high border border-white/10 hover:border-tertiary-fixed-dim/40 text-secondary hover:text-primary transition-all font-label-sm text-xs uppercase tracking-wider">
+              <span>Nguồn dữ liệu &amp; API</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+            </a>
+          </div>
+
+          <!-- Trạng thái tìm kiếm (Thiết kế thanh lịch) -->
+          <div id="novel-search-status" role="status" aria-live="polite"
+            class="p-4 rounded-xl bg-surface-container-high/60 border border-white/5 text-on-surface-variant font-body-md flex items-center gap-3">
+            <span class="material-symbols-outlined text-tertiary-fixed-dim text-[20px]">info</span>
+            <span>Nhập tên truyện hoặc tác giả ở phía trên rồi bấm Tìm truyện.</span>
+          </div>
+
+          <!-- Nơi hiển thị truyện lấy từ API -->
+          <div id="novel-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+          <!-- KHO SACH CO THE DOC TRUC TIEP (Thiết kế nâng cấp cổ phong hoa lệ) -->
+          <section id="free-reading-library"
+            class="mt-6 rounded-2xl border border-white/10 bg-surface-container-low/70 backdrop-blur-md p-6 md:p-8 shadow-xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-white/5">
+              <div>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-tertiary-fixed-dim font-semibold flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span> THƯ VIỆN ĐỌC TRỰC TIẾP
+                </span>
+                <h3 class="font-headline-md text-headline-md text-primary mt-1 font-bold">Kho Sách Có Thể Đọc</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">
+                  Chọn một tác phẩm để xem mục lục và đọc nội dung ngay trên Tàng Kinh Các. Nội dung hiện lấy từ Wikisource và đang là chữ Hán cổ.
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded bg-surface-container-high border border-white/10 text-secondary font-label-sm text-xs self-start md:self-auto">
+                Bản quyền tự do Wikisource
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Book 1: Phong Thần -->
+              <article class="group rounded-2xl overflow-hidden border border-white/10 hover:border-tertiary-fixed-dim/50 bg-surface-container flex flex-col shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div class="h-44 flex items-center justify-center bg-gradient-to-b from-surface-container-high to-surface-container text-6xl text-primary/80 group-hover:scale-105 transition-transform duration-500 relative overflow-hidden">
+                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,208,255,0.15),transparent_70%)] pointer-events-none"></div>
+                  <span class="drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]">☯</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1 gap-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-sm text-xs uppercase text-tertiary-fixed-dim font-bold tracking-widest px-2 py-0.5 rounded bg-surface-container-high border border-white/5">封神演義</span>
+                    <span class="font-label-sm text-xs text-on-surface-variant">100 Hồi</span>
+                  </div>
+                  <h4 class="font-headline-sm text-headline-sm text-primary font-bold group-hover:text-tertiary-fixed-dim transition-colors">
+                    Phong Thần Diễn Nghĩa
+                  </h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Truyện thần tiên, phong thần và các pháp bảo thông thiên triệt địa. Bản chữ Hán phồn thể nguyên tác.
+                  </p>
+                  <a href="read.html?book=fengshen"
+                    class="mt-auto pt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-surface px-4 py-2.5 font-title-md font-semibold hover:bg-inverse-surface transition-all shadow-md">
+                    <span>Đọc truyện</span>
+                    <span class="material-symbols-outlined text-[18px]">auto_stories</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Book 2: Tây Du Ký -->
+              <article class="group rounded-2xl overflow-hidden border border-white/10 hover:border-tertiary-fixed-dim/50 bg-surface-container flex flex-col shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div class="h-44 flex items-center justify-center bg-gradient-to-b from-surface-container-high to-surface-container text-6xl text-primary/80 group-hover:scale-105 transition-transform duration-500 relative overflow-hidden">
+                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,208,255,0.15),transparent_70%)] pointer-events-none"></div>
+                  <span class="drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]">☁</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1 gap-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-sm text-xs uppercase text-tertiary-fixed-dim font-bold tracking-widest px-2 py-0.5 rounded bg-surface-container-high border border-white/5">西遊記</span>
+                    <span class="font-label-sm text-xs text-on-surface-variant">100 Hồi</span>
+                  </div>
+                  <h4 class="font-headline-sm text-headline-sm text-primary font-bold group-hover:text-tertiary-fixed-dim transition-colors">
+                    Tây Du Ký
+                  </h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Hành trình thỉnh kinh, thần tiên, yêu quái và triết lý giác ngộ tu chân. Bản chữ Hán cổ chân thực.
+                  </p>
+                  <a href="read.html?book=xiyouji"
+                    class="mt-auto pt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-surface px-4 py-2.5 font-title-md font-semibold hover:bg-inverse-surface transition-all shadow-md">
+                    <span>Đọc truyện</span>
+                    <span class="material-symbols-outlined text-[18px]">auto_stories</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Book 3: Tam Quốc -->
+              <article class="group rounded-2xl overflow-hidden border border-white/10 hover:border-tertiary-fixed-dim/50 bg-surface-container flex flex-col shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div class="h-44 flex items-center justify-center bg-gradient-to-b from-surface-container-high to-surface-container text-6xl text-primary/80 group-hover:scale-105 transition-transform duration-500 relative overflow-hidden">
+                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,208,255,0.15),transparent_70%)] pointer-events-none"></div>
+                  <span class="drop-shadow-[0_0_12px_rgba(255,255,255,0.3)]">⚔</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1 gap-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-sm text-xs uppercase text-tertiary-fixed-dim font-bold tracking-widest px-2 py-0.5 rounded bg-surface-container-high border border-white/5">三國演義</span>
+                    <span class="font-label-sm text-xs text-on-surface-variant">120 Hồi</span>
+                  </div>
+                  <h4 class="font-headline-sm text-headline-sm text-primary font-bold group-hover:text-tertiary-fixed-dim transition-colors">
+                    Tam Quốc Diễn Nghĩa
+                  </h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Binh pháp, trận hình, tranh hùng thời Tam Quốc và mưu lược nhân sinh. Bản chữ Hán kinh điển.
+                  </p>
+                  <a href="read.html?book=sanguo"
+                    class="mt-auto pt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-surface px-4 py-2.5 font-title-md font-semibold hover:bg-inverse-surface transition-all shadow-md">
+                    <span>Đọc truyện</span>
+                    <span class="material-symbols-outlined text-[18px]">auto_stories</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <p class="font-label-sm text-xs text-outline text-center mt-6">
+              Nguồn văn bản: Wikisource (Đại Thư Viện Chữ Hán Tự Do). Hãy kiểm tra giấy phép từng tác phẩm trước khi công khai lại nội dung.
+            </p>
+          </section>
+
+        </div>
+      </section>
+
+     <!-- =========================================================================
+       CHATBOT WIDGET: THUẦN HTML & CSS (HOÀN TOÀN KHÔNG DÙNG JAVASCRIPT)
+       Cố định góc phải màn hình: fixed bottom-5 right-5 z-[9999]
+       Tận dụng :checked toggle checkbox để mở/đóng cửa sổ Chat mượt mà
+       ========================================================================= -->
+      <div class="fixed bottom-5 right-5 z-[9999] flex flex-col items-end pointer-events-none">
+        <!-- Checkbox ẩn điều khiển đóng/mở pop-up (hoàn toàn thuần CSS) -->
+        <input checked="" class="peer sr-only" id="truyen-am-toggle" type="checkbox">
+        <!-- 1. KHUNG CHAT POP-UP (CHAT WINDOW) -->
+        <div
+          class="pointer-events-auto mb-3 w-[340px] sm:w-[360px] rounded-xl bg-surface-container-high shadow-2xl overflow-hidden transition-all duration-300 origin-bottom-right scale-0 opacity-0 peer-checked:scale-100 peer-checked:opacity-100 flex flex-col max-h-[500px]">
+          <!-- Chat Header -->
+          <div class="px-space-md py-space-sm bg-surface-container-highest flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <div
+                class="relative w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-primary font-bold text-sm shadow-inner">
+                ☯
+                <span
+                  class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim ring-2 ring-surface-container-highest"></span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-headline-sm text-title-md text-primary leading-tight">Truyền Âm Phù</span>
+                  <span
+                    class="px-1.5 py-0.2 rounded bg-surface-container-lowest font-label-sm text-[9px] text-tertiary-fixed-dim uppercase tracking-wider">LƯỠNG
+                    NGHI BOT</span>
+                </div>
+                <span class="font-label-sm text-label-sm text-tertiary-fixed-dim flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim inline-block animate-ping"></span>
+                  Đang nhập định hộ pháp
+                </span>
+              </div>
+            </div>
+            <!-- Nút Đóng bằng nhãn liên kết checkbox toggle -->
+            <label
+              class="cursor-pointer text-on-surface-variant hover:text-primary transition-colors p-1 rounded hover:bg-surface-container"
+              for="truyen-am-toggle" title="Đóng Truyền Âm">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </label>
+          </div>
+          <!-- Chat Body (Hộp cuộn tin nhắn) -->
+          <div id="chat-messages"
+            class="p-space-md flex flex-col gap-space-sm overflow-y-auto max-h-[300px] bg-surface-container-lowest/60 text-body-md">
+            <!-- Tin nhắn 1: Bot chào mừng -->
+            <div class="flex flex-col items-start max-w-[85%]">
+              <span class="font-label-sm text-[10px] text-on-surface-variant mb-0.5 ml-1">Lưỡng Nghi Linh Đồng</span>
+              <div class="p-space-sm rounded-lg bg-secondary-container text-on-surface shadow-sm">
+                Kính chào đạo hữu! Bần đạo là thủ hộ linh đồng của Thái Cực Tông. Người hữu duyên đến đây muốn thỉnh
+                giáo điều chi?
+              </div>
+            </div>
+
+          </div>
+          <!-- Chat Footer (Khung nhập và nút gửi phi kiếm) -->
+          <form class="p-space-sm bg-surface-container-high flex items-center gap-space-xs" onsubmit="return false;">
+            <input id="chat-input"
+              class="flex-grow bg-surface-container-lowest text-primary placeholder-on-surface-variant px-space-md py-space-sm rounded-lg font-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner text-sm"
+              placeholder="Gửi truyền âm cho Chưởng Môn..." type="text" />
+            <button
+              class="w-10 h-10 rounded-lg bg-secondary-container text-primary hover:bg-primary hover:text-surface flex items-center justify-center transition-all shadow-md cursor-pointer"
+              title="Truyền Kiếm Phát Xuất" type="submit">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </button>
+          </form>
+        </div>
+        <!-- 2. NÚT CHATBOT HÌNH TRÒN CỐ ĐỊNH (CIRCLE BUTTON) -->
+        <label
+          class="pointer-events-auto relative w-14 h-14 rounded-full bg-secondary-container text-primary flex items-center justify-center cursor-pointer shadow-[0_0_20px_rgba(59,130,246,0.5)] hover:shadow-[0_0_28px_rgba(59,130,246,0.8)] hover:scale-105 active:scale-95 transition-all duration-300"
+          for="truyen-am-toggle" title="Khởi động Truyền Âm Phù">
+          <!-- Icon Truyền Âm Phù / Chat Phép Thuật -->
+          <span class="material-symbols-outlined text-[28px]">mark_chat_unread</span>
+          <!-- Huy hiệu số tin nhắn mới -->
+          <span
+            class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-error text-surface font-label-sm text-[10px] font-bold flex items-center justify-center shadow-md animate-bounce">
+            1
+          </span>
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full bg-surface-container-lowest border-t border-white/5 shadow-[0_-1px_12px_rgba(0,0,0,0.5)] mt-auto">
+    <div class="w-full px-margin py-space-xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-xl">
+        <div class="flex flex-col gap-space-sm">
+          <div class="flex items-center gap-space-xs">
+            <span class="text-[22px] text-primary">☯</span>
+            <span class="font-headline-sm text-headline-sm text-primary">Thái Cực Chân Tông</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Đạo sinh nhất, nhất sinh nhị, nhị sinh tam, tam sinh vạn vật. Âm dương luân chuyển, ngưng tụ đạo quả trường tồn thiên địa.
+          </p>
+        </div>
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-title-md text-title-md text-primary uppercase tracking-wider">Tiên Môn Phân Viện</span>
+          <div class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant">
+            <span class="hover:text-on-surface">Đan Đạo Viện · Huyền Thiên Đỉnh</span>
+            <span class="hover:text-on-surface">Kiếm Khí Các · Trảm Ma Nhai</span>
+            <span class="hover:text-on-surface">Trận Pháp Điện · Bát Quái Cực</span>
+            <span class="hover:text-on-surface">Phù Lục Đường · Chu Sa Quán</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-title-md text-title-md text-primary uppercase tracking-wider">Tu Luyện Chỉ Dẫn</span>
+          <div class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant">
+            <span class="hover:text-on-surface">Quy Củ Tông Môn</span>
+            <span class="hover:text-on-surface">Lĩnh Ngộ Thần Thông Bí Quyển</span>
+            <span class="hover:text-on-surface">Độ Kiếp Thang Mộc Biểu</span>
+            <span class="hover:text-on-surface">Cống Hiến Đường Điểm Đổi</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-title-md text-title-md text-primary uppercase tracking-wider">Đạo Cảnh Thời Thần</span>
+          <div class="p-space-md bg-surface-container border border-white/5 rounded-xl">
+            <span class="font-label-sm text-label-sm text-tertiary-fixed-dim block mb-space-xs">LINH KHÍ PHÚNG DŨNG</span>
+            <span class="font-headline-sm text-headline-sm text-primary block">Giờ Tý · Âm Cực Dương Sinh</span>
+            <span class="font-body-md text-body-md text-on-surface-variant block mt-space-xs">Thuận ứng thiên thời, ngộ nhập hư vô cảnh giới.</span>
+          </div>
+        </div>
+      </div>
+      <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md bg-surface-container-low/40 px-space-md py-space-sm rounded border border-white/5">
+        <span class="font-label-sm text-label-sm text-on-surface-variant">© KỶ NGUYÊN THIÊN LẠC · THÁI CỰC TÔNG BẢO LƯU QUYỀN TRUYỀN THỪA</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">TRỜI ĐẤT BẤT NHÂN · COI VẠN VẬT LÀ CHÓ RƠM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT GIỮ NGUYÊN 100% KHÔNG ĐỤNG VÀO CODE -->
+  <script>
+    const novelForm = document.querySelector("#novel-search-form");
+    const novelInput = document.querySelector("#novel-query");
+    const novelSource = document.querySelector("#novel-source");
+    const novelResults = document.querySelector("#novel-results");
+    const novelStatus = document.querySelector("#novel-search-status");
+
+    const sourceNames = {
+      qidian: "Qidian",
+      fanqie: "Fanqie",
+      jjwxc: "JJWXC",
+      faloo: "Faloo",
+      qimao: "Qimao",
+      zongheng: "Zongheng",
+      seventeenk: "17K",
+      sfacg: "SFACG",
+      ciweimao: "Ciweimao"
+    };
+
+    // Lấy tên tiếng Anh hoặc tiếng Trung
+    function getText(value) {
+      if (typeof value === "string") {
+        return value;
+      }
+
+      if (!value || typeof value !== "object") {
+        return "";
+      }
+
+      return value.en || value.zh || "";
+    }
+
+    // Tạo thẻ truyện
+    function makeNovelCard(book) {
+      const card = document.createElement("article");
+
+      card.className =
+        "bg-surface-container-low rounded-xl overflow-hidden shadow-lg flex flex-col";
+
+      // Ảnh bìa
+      const coverArea = document.createElement("div");
+
+      coverArea.className =
+        "h-64 bg-surface-container flex items-center justify-center overflow-hidden";
+
+      const coverUrl = typeof book.cover_url === "string"
+        ? book.cover_url
+        : "";
+
+      if (coverUrl.startsWith("https://")) {
+        const image = document.createElement("img");
+
+        image.alt = "Bìa " + getText(book.title);
+        image.loading = "lazy";
+        image.className = "w-full h-full object-cover";
+
+        image.onerror = () => {
+          image.remove();
+          coverArea.textContent = "☯";
+          coverArea.classList.add("text-5xl", "text-outline");
+        };
+
+        image.src = coverUrl;
+
+        coverArea.appendChild(image);
+
+      } else {
+        coverArea.textContent = "☯";
+
+        coverArea.classList.add(
+          "text-5xl",
+          "text-outline"
+        );
+      }
+
+      // Thông tin truyện
+      const info = document.createElement("div");
+
+      info.className =
+        "p-space-md flex flex-col flex-1 gap-space-sm";
+
+      // Nguồn truyện
+      const source = document.createElement("span");
+
+      source.className =
+        "font-label-sm text-label-sm text-secondary uppercase";
+
+      source.textContent =
+        sourceNames[book.source] || book.source || "Nguồn chưa rõ";
+
+      // Tên truyện
+      const title = document.createElement("h3");
+
+      title.className =
+        "font-headline-sm text-headline-sm text-primary font-semibold break-words";
+
+      title.textContent =
+        getText(book.title) || "Chưa có tên truyện";
+
+      // Tác giả
+      const author = document.createElement("p");
+
+      author.className =
+        "font-body-md text-body-md text-on-surface-variant";
+
+      author.textContent =
+        "Tác giả: " + (getText(book.author) || "Chưa có thông tin");
+
+      info.append(source, title, author);
+
+      // Link xem thông tin truyện
+      const bookUrl = typeof book.url === "string"
+        ? book.url
+        : "";
+
+      try {
+        const parsedUrl = new URL(bookUrl);
+
+        if (
+          parsedUrl.protocol === "https:" &&
+          parsedUrl.hostname === "daosearch.io"
+        ) {
+          const link = document.createElement("a");
+
+          link.href = parsedUrl.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+
+          link.className =
+            "mt-auto pt-space-sm text-primary underline font-title-md text-body-md";
+
+          link.textContent =
+            "Xem thông tin truyện trên DaoSearch ↗";
+
+          info.appendChild(link);
+        }
+
+      } catch (error) {
+        // Không tạo link nếu API không trả về link hợp lệ.
+      }
+
+      card.append(coverArea, info);
+
+      return card;
+    }
+
+
+    // Tìm truyện khi bấm nút
+    novelForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const query = novelInput.value.trim();
+      const source = novelSource.value;
+
+      if (query === "") return;
+
+      // Xóa kết quả cũ
+      novelResults.replaceChildren();
+
+      novelStatus.textContent =
+        "Đang tra cứu dữ liệu truyện...";
+
+      // Tạo URL gửi đến backend
+      const apiUrl = new URL(
+        "http://localhost:3000/api/novels/search"
+      );
+
+      apiUrl.searchParams.set("q", query);
+
+      if (source) {
+        apiUrl.searchParams.set("source", source);
+      }
+
+      try {
+        // Gọi backend
+        const response = await fetch(apiUrl);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          const message =
+            data?.error?.message ||
+            data?.error ||
+            "API trả về lỗi " + response.status;
+
+          throw new Error(message);
+        }
+
+        // Lấy danh sách truyện
+        const books = Array.isArray(data.data)
+          ? data.data
+          : [];
+
+        if (books.length === 0) {
+          novelStatus.textContent =
+            "Không tìm thấy truyện phù hợp. Thử tên tiếng Trung, tên tiếng Anh hoặc đổi nguồn truyện.";
+
+          return;
+        }
+
+        // Hiển thị từng truyện
+        books.forEach(function (book) {
+          novelResults.appendChild(
+            makeNovelCard(book)
+          );
+        });
+
+        novelStatus.textContent =
+          "Tìm thấy " + books.length + " kết quả thật từ DaoSearch.";
+
+        document.querySelector("#novel-catalogue")
+          .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+      } catch (error) {
+        console.error("Lỗi tìm truyện:", error);
+
+        novelStatus.textContent =
+          "Không tìm được dữ liệu: " +
+          error.message +
+          ". Kiểm tra server, DAOSEARCH_KEY và kết nối mạng.";
+      }
+    });
+
+  </script>
+  <script src="chatbot.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
